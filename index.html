@@ -978,7 +978,7 @@
 
             <span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Vitality & Energy</span>
 
-            <div class="text-xl font-black text-nguGreen font-mono mt-0.5" id="kpi-burnout-index">3.5 / 5</div>
+            <div class="text-xl font-black text-amber-600 font-mono mt-0.5" id="kpi-burnout-index">3.5 / 5</div>
 
             <span class="text-[10px] text-slate-500 block mt-0.5" id="kpi-burnout-sub">Workforce Vitality</span>
 
@@ -990,7 +990,7 @@
 
             <span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Welfare Drivers</span>
 
-            <div class="text-xl font-black text-nguBlue font-mono mt-0.5" id="kpi-welfare-index">2.9 / 5</div>
+            <div class="text-xl font-black text-amber-600 font-mono mt-0.5" id="kpi-welfare-index">2.9 / 5</div>
 
             <span class="text-[10px] text-slate-500 block mt-0.5" id="kpi-welfare-sub">Policy Gaps</span>
 
@@ -1476,12 +1476,26 @@
 
 
 
-      // Update KPIs
+      // Update KPIs and apply the same RAG thresholds used throughout the audit.
+      // ≥3.8 = green (Optimal), 2.8–3.7 = amber (Moderate), <2.8 = red (At Risk).
+      const updateKpiRagColour = (elementId, score) => {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+
+        element.classList.remove('text-nguGreen', 'text-nguBlue', 'text-amber-600', 'text-ragRed');
+        if (score >= 3.8) {
+          element.classList.add('text-nguGreen');
+        } else if (score >= 2.8) {
+          element.classList.add('text-amber-600');
+        } else {
+          element.classList.add('text-ragRed');
+        }
+      };
 
       document.getElementById('kpi-burnout-index').innerText = `${vitalityIndex.toFixed(1)} / 5`;
-
       document.getElementById('kpi-welfare-index').innerText = `${welfareIndex.toFixed(1)} / 5`;
-
+      updateKpiRagColour('kpi-burnout-index', vitalityIndex);
+      updateKpiRagColour('kpi-welfare-index', welfareIndex);
       document.getElementById('kpi-affected-count').innerText = `${affectedHeadcount} FTEs`;
 
       document.getElementById('kpi-affected-sub').innerText = `Est. ~${nonEnergizedPct}% low energy`;
